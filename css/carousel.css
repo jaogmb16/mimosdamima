@@ -1,0 +1,197 @@
+/* =============================================
+   DOÇURA A DOIS — Carrossel Antigravity
+   css/carousel.css
+   ============================================= */
+
+.carousel-section {
+  padding: var(--space-3xl) 0;
+  overflow: hidden;
+}
+
+.carousel-section .section-header {
+  margin-bottom: var(--space-2xl);
+}
+
+/* ── Trilho do Carrossel ────────────────────── */
+.carousel-track-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-xl) 0 var(--space-2xl);
+  /* Gradiente de fade nas bordas */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.carousel-track {
+  display: flex;
+  gap: var(--space-xl);
+  width: max-content;
+  animation: carouselScroll 30s linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes carouselScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Cards do Carrossel ─────────────────────── */
+.carousel-item {
+  flex-shrink: 0;
+  width: 220px;
+  background: rgba(255, 250, 247, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(255, 250, 247, 0.95);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--transition-bounce),
+              box-shadow var(--transition-base);
+  position: relative;
+}
+
+/* ── Efeito Antigravity: Levitar ────────────── */
+/* Ritmos diferentes por posição */
+.carousel-item:nth-child(6n+1) { animation: levitate1 2.2s ease-in-out infinite; }
+.carousel-item:nth-child(6n+2) { animation: levitate2 2.8s ease-in-out infinite; }
+.carousel-item:nth-child(6n+3) { animation: levitate3 2.0s ease-in-out infinite; }
+.carousel-item:nth-child(6n+4) { animation: levitate1 3.1s ease-in-out infinite; }
+.carousel-item:nth-child(6n+5) { animation: levitate2 2.5s ease-in-out infinite; }
+.carousel-item:nth-child(6n+0) { animation: levitate3 1.9s ease-in-out infinite; }
+
+@keyframes levitate1 {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes levitate2 {
+  0%, 100% { transform: translateY(-4px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes levitate3 {
+  0%, 100% { transform: translateY(-2px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* Hover — pausa levitar e expande */
+.carousel-item:hover {
+  animation-play-state: paused;
+  transform: scale(1.08) translateY(-6px) !important;
+  box-shadow: var(--shadow-xl);
+  z-index: 5;
+}
+
+/* Imagem do produto no carrossel */
+.carousel-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--creme-escuro);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform var(--transition-slow);
+}
+
+.carousel-item:hover .carousel-img-wrap img {
+  transform: scale(1.08);
+}
+
+.carousel-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--creme-escuro);
+  border-radius: inherit;
+}
+
+/* Overlay de hover com preço e botão */
+.carousel-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(102, 49, 31, 0.82);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.carousel-item:hover .carousel-overlay {
+  opacity: 1;
+}
+
+.carousel-overlay-price {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--creme);
+}
+
+.carousel-overlay-btn {
+  background: var(--creme);
+  color: var(--marrom);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.5rem 1.25rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-bounce);
+  letter-spacing: 0.05em;
+}
+
+.carousel-overlay-btn:hover {
+  background: var(--branco-puro);
+  transform: scale(1.06);
+}
+
+/* Info abaixo da imagem */
+.carousel-info {
+  padding: var(--space-md);
+}
+
+.carousel-name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--marrom);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carousel-cat {
+  font-size: var(--text-xs);
+  color: var(--marrom-claro);
+  opacity: 0.75;
+}

@@ -1,0 +1,1008 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimos da Mima - Confeitaria Artesanal</title>
+  <meta name="description"
+    content="Confeitaria artesanal com amor em cada detalhe. Brigadeiros, macarons, bolos personalizados e muito mais. Encomende pelo WhatsApp." />
+  <meta name="keywords"
+    content="confeitaria artesanal, bolos, brigadeiros, macarons, bolo de pote, encomenda de doces" />
+  <meta property="og:title" content="Mimos da Mima - Confeitaria Artesanal" />
+  <meta property="og:description"
+    content="Cada doce conta uma história. Confeitaria artesanal com amor em cada detalhe." />
+  <meta property="og:type" content="website" />
+
+  <!-- Lucide Icons (UMD) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Google Fonts (pré-carregadas nos CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/carousel.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+  <link rel="stylesheet" href="css/cart.css" />
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
+
+  <style>
+    /* ── Ícones Lucide — estilos globais ───────── */
+    [data-lucide] {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    .icon-md {
+      width: 20px;
+      height: 20px;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .icon-xl {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* ── Nossa História ─────────────────────── */
+    .historia-section {
+      background: linear-gradient(135deg, var(--creme) 0%, var(--azul-claro) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .historia-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4xl);
+      align-items: center;
+    }
+
+    .historia-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .historia-img-frame {
+      border-radius: 55% 45% 60% 40% / 45% 60% 40% 55%;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      box-shadow: var(--shadow-xl);
+      border: 4px solid rgba(255, 250, 247, 0.8);
+      animation: frameMorph 12s ease-in-out infinite alternate;
+      background: var(--creme-escuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .historia-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .historia-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      color: var(--marrom-claro);
+      font-family: var(--font-display);
+    }
+
+    .historia-img-placeholder .ph-icon {
+      font-size: 5rem;
+    }
+
+    .historia-img-placeholder .ph-text {
+      font-size: var(--text-sm);
+      opacity: 0.65;
+      text-align: center;
+      padding: 0 var(--space-xl);
+    }
+
+    .historia-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .value-card {
+      background: rgba(255, 250, 247, 0.75);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      border: 1px solid rgba(255, 250, 247, 0.9);
+      transition: transform var(--transition-bounce), box-shadow var(--transition-base);
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--marrom);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-sm);
+      color: var(--creme);
+    }
+
+    .value-icon [data-lucide] {
+      width: 20px;
+      height: 20px;
+      stroke: var(--creme);
+    }
+
+    .value-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .value-text {
+      font-size: var(--text-sm);
+      color: var(--marrom-claro);
+    }
+
+    @media (max-width: 900px) {
+      .historia-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .historia-values {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .historia-values {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Rodapé ────────────────────────────── */
+    .footer {
+      background: var(--marrom-escuro);
+      color: var(--creme);
+      padding: var(--space-4xl) 0 var(--space-xl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-3xl);
+      margin-bottom: var(--space-3xl);
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--creme);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .footer-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 245, 230, 0.15);
+      border-radius: 50% 30%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .footer-desc {
+      font-size: var(--text-sm);
+      color: rgba(255, 245, 230, 0.7);
+      line-height: 1.8;
+      margin-bottom: var(--space-lg);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 245, 230, 0.1);
+      border: 1px solid rgba(255, 245, 230, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 245, 230, 0.8);
+      transition: all var(--transition-bounce);
+    }
+
+    .social-link:hover {
+      background: var(--rosa-suave);
+      border-color: var(--rosa-suave);
+      color: var(--marrom);
+      transform: translateY(-3px);
+    }
+
+    .social-link [data-lucide] {
+      width: 17px;
+      height: 17px;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--creme);
+      margin-bottom: var(--space-lg);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .footer-link {
+      font-size: var(--text-sm);
+      color: rgba(255, 245, 230, 0.65);
+      transition: color var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-link:hover {
+      color: var(--creme);
+    }
+
+    .footer-address {
+      font-size: var(--text-sm);
+      color: rgba(255, 245, 230, 0.65);
+      line-height: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .footer-address-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.5;
+    }
+
+    .footer-address-row [data-lucide] {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      stroke: rgba(255, 245, 230, 0.5);
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 245, 230, 0.1);
+      margin-bottom: var(--space-xl);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-xs);
+      color: rgba(255, 245, 230, 0.45);
+    }
+
+    .footer-policy {
+      display: flex;
+      gap: var(--space-lg);
+    }
+
+    .footer-policy a {
+      color: rgba(255, 245, 230, 0.45);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-policy a:hover {
+      color: rgba(255, 245, 230, 0.8);
+    }
+
+    .footer-policy-note {
+      margin-top: var(--space-lg);
+    }
+
+    .footer-policy-note h3 {
+      font-size: var(--text-sm);
+      color: var(--creme);
+      margin-bottom: var(--space-sm);
+    }
+
+    .footer-policy-note p {
+      font-size: var(--text-xs);
+      color: rgba(255, 245, 230, 0.55);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-2xl);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+      }
+    }
+
+    /* ── Botão WhatsApp ──────────────────────── */
+    .btn-whatsapp {
+      background: #25D366;
+      color: white !important;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+      font-size: var(--text-base);
+      padding: 1rem 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-family: var(--font-body);
+      transition: all var(--transition-bounce);
+    }
+
+    .btn-whatsapp:hover {
+      background: #20B558;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(37, 211, 102, 0.45);
+    }
+
+    .btn-whatsapp [data-lucide] {
+      width: 20px;
+      height: 20px;
+      stroke: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Formas orgânicas de fundo -->
+  <div class="bg-shapes" id="bg-shapes" aria-hidden="true">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+    <div class="bg-shape bg-shape-4"></div>
+  </div>
+
+  <!-- Overlay para o drawer -->
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════
+       HEADER
+  ═════════════════════════════════════ -->
+  <header class="header" id="header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="#" class="logo" aria-label="Mimos da Mima - Início">
+          <div class="logo-icon" aria-hidden="true">🎂</div>
+          Mimos da Mima
+
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Navegação principal">
+          <a href="#destaques" class="nav-link">Destaques</a>
+          <a href="#catalogo" class="nav-link">Catálogo</a>
+          <a href="#historia" class="nav-link">Nossa História</a>
+          <a href="#contato" class="nav-link">Contato</a>
+        </nav>
+
+        <div class="header-actions">
+          <!-- Botão de Status da Loja -->
+          <button class="store-status open" id="store-status" type="button" aria-label="Status da Loja">
+            <span class="status-dot"></span>
+            <span class="status-text">Aberto</span>
+          </button>
+          <button class="cart-btn-header" id="cart-btn-header" aria-label="Abrir carrinho">
+            <i data-lucide="shopping-bag" class="icon-md"></i>
+            <span class="cart-count-header hidden" id="cart-count-header" aria-live="polite">0</span>
+          </button>
+          <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════
+       HERO SECTION
+  ═════════════════════════════════════ -->
+  <main>
+    <section class="hero" id="inicio" aria-label="Seção principal">
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- Esquerda: Texto + Busca -->
+          <div class="hero-content">
+            <span class="hero-tag reveal">
+              🎂 Confeitaria Artesanal desde 2018
+            </span>
+
+            <h1 class="hero-title reveal reveal-delay-1">
+              Mimos
+              <em>da Mima</em>
+            </h1>
+
+            <p class="hero-text reveal reveal-delay-2">
+              Cada doce conta uma história. Criamos momentos inesquecíveis com ingredientes selecionados e muito amor —
+              do nosso ateliê direto para a sua mesa.
+            </p>
+
+            <!-- Barra de pesquisa -->
+            <div class="search-bar reveal reveal-delay-3">
+              <i data-lucide="search" class="search-icon icon-md" aria-hidden="true"></i>
+              <input type="text" id="search-input" class="search-input"
+                placeholder="Buscar brigadeiro, bolo, macaron..." aria-label="Buscar produtos" />
+              <button class="search-btn" id="search-btn" aria-label="Pesquisar">
+                Buscar
+              </button>
+            </div>
+
+            <!-- Estatísticas -->
+            <div class="hero-stats reveal reveal-delay-4">
+              <div class="stat">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Pedidos entregues</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">4.9★</span>
+                <span class="stat-label">Avaliação média</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Artesanal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direita: Moldura orgânica -->
+          <div class="hero-visual reveal-right">
+
+            <div class="hero-badge hero-badge-1" aria-hidden="true">
+              <i data-lucide="star" style="width:18px;height:18px;stroke:#66311F;fill:#F2ABB9;"></i>
+              <div class="badge-info">
+                <strong>+500 clientes</strong>
+                <span>felizes todo mês</span>
+              </div>
+            </div>
+
+            <div class="hero-frame">
+              <div class="hero-frame-blob" aria-hidden="true"></div>
+
+              <div class="hero-img-frame">
+                <img src="assets/img/hero-casal.jpg" alt="Mimos da Mima - Confeitaria" loading="eager" />
+              </div>
+            </div>
+
+            <div class="hero-badge hero-badge-2" aria-hidden="true">
+              <i data-lucide="message-circle" style="width:18px;height:18px;stroke:#25D366;"></i>
+              <div class="badge-info">
+                <strong>Encomende</strong>
+                <span>via WhatsApp</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       CARROSSEL DE DESTAQUES
+  ═════════════════════════════════════ -->
+    <section class="carousel-section" id="destaques" aria-label="Produtos em destaque">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">✨ Mais Pedidos</span>
+          <h2 class="reveal">Destaques da Semana</h2>
+          <p class="section-subtitle reveal">Os queridinhos dos nossos clientes, com amor em cada detalhe</p>
+        </div>
+      </div>
+
+      <div class="carousel-track-wrapper" role="region" aria-label="Carrossel de destaques">
+        <div class="carousel-track" id="carousel-track">
+          <!-- Inserido via carousel.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       CATÁLOGO
+  ═════════════════════════════════════ -->
+    <section class="catalog-section section" id="catalogo" aria-label="Catálogo de produtos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🍰 Cardápio Completo</span>
+          <h2 class="reveal">Nosso Catálogo</h2>
+          <p class="section-subtitle reveal">Escolha seus favoritos e adicione ao carrinho — finalizamos pelo WhatsApp
+          </p>
+        </div>
+
+        <div class="catalog-filters" id="catalog-filters" role="group" aria-label="Filtros por categoria">
+          <!-- Renderizado via catalog.js -->
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite" aria-label="Lista de produtos">
+          <!-- Renderizado via catalog.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       NOSSA HISTÓRIA
+  ═════════════════════════════════════ -->
+    <section class="historia-section section" id="historia" aria-label="Nossa história">
+      <div class="container">
+        <div class="historia-inner">
+
+          <!-- Imagem -->
+          <div class="reveal-left">
+            <div class="historia-img-frame">
+              <img src="assets/img/historia.jpg" alt="Fachada Mimos da Mima Confeitaria" />
+            </div>
+          </div>
+
+          <!-- Conteúdo -->
+          <div class="historia-content">
+            <span class="section-tag reveal">💝 Nossa Jornada</span>
+
+            <h2 class="reveal reveal-delay-1">
+              Feito com amor,<br>
+              <em style="font-style:italic; color:var(--marrom-claro);">a dois</em>
+            </h2>
+
+            <p class="reveal reveal-delay-2">
+              Nascemos em 2018 de um sonho compartilhado: transformar receitas de família em momentos de afeto. Somos um
+              casal apaixonado pela arte da confeitaria, que encontrou na cozinha o lugar onde o amor tem sabor.
+            </p>
+
+            <p class="reveal reveal-delay-3">
+              Cada brigadeiro, cada fatia de bolo e cada macaron é preparado com ingredientes selecionados, técnica
+              apurada e muita dedicação — porque acreditamos que os detalhes fazem toda a diferença.
+            </p>
+
+            <div class="historia-values reveal reveal-delay-4">
+              <div class="value-card">
+                <div class="value-icon"><i data-lucide="leaf"></i></div>
+                <div class="value-title">100% Artesanal</div>
+                <p class="value-text">Sem industrializados. Do início ao fim, feito à mão.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon"><i data-lucide="gem"></i></div>
+                <div class="value-title">Ingredientes Premium</div>
+                <p class="value-text">Chocolate belga, frutas frescas e produtos selecionados.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon"><i data-lucide="gift"></i></div>
+                <div class="value-title">Embalagem Especial</div>
+                <p class="value-text">Cada encomenda é embalada para encantar.</p>
+              </div>
+              <div class="value-card">
+                <div class="value-icon"><i data-lucide="message-circle"></i></div>
+                <div class="value-title">Atendimento Dedicado</div>
+                <p class="value-text">Personalizamos cada pedido com carinho.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       CTA / CONTATO
+  ═════════════════════════════════════ -->
+    <section class="section" id="contato" aria-label="Entre em contato">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">💬 Fale Conosco</span>
+          <h2 class="reveal">Pronto para encomendar?</h2>
+          <p class="section-subtitle reveal">
+            Entre em contato pelo WhatsApp e personalize o seu pedido.<br>
+            Adoramos criar algo especial para você!
+          </p>
+        </div>
+
+        <div class="flex-center" style="gap: var(--space-md); flex-wrap: wrap;">
+          <a href="https://wa.me/5538991260787" target="_blank" rel="noopener noreferrer" class="btn-whatsapp"
+            aria-label="Falar no WhatsApp">
+            <i data-lucide="message-circle"></i>
+            Falar no WhatsApp
+          </a>
+          <a href="#catalogo" class="btn btn-outline reveal reveal-delay-1"
+            style="font-size:var(--text-base);padding:1rem 2rem;">
+            Ver Catálogo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       PROVA SOCIAL / DEPOIMENTOS
+  ═════════════════════════════════════ -->
+    <section class="section" id="prova-social" aria-label="Avaliações e Clientes"
+      style="background: rgba(255, 245, 230, 0.4);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">🌟 O que nossos clientes dizem</span>
+          <h2 class="reveal">Muito além do visual,<br>o sabor que apaixona!</h2>
+          <p class="section-subtitle reveal">
+            As embalagens mais elogiadas e as receitas mais pedidas.
+          </p>
+        </div>
+
+        <div class="social-grid"
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl); margin-top: var(--space-xl);">
+
+          <!-- Card de Avaliação 1 -->
+          <div class="value-card reveal">
+            <div class="flex-center gap-sm" style="color: #F8B400; margin-bottom: 8px;">
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+            </div>
+            <p class="value-text" style="font-style: italic; margin-bottom: 12px; color: var(--marrom);">
+              "Pedi o brownie especial para minha festa e foi o maior sucesso! Todo mundo queria a receita. Capricho
+              incrível da Mimos da Mima!"
+            </p>
+            <div style="font-weight: 600; font-size: var(--text-sm); font-family: var(--font-display);">— Fernanda R.</div>
+
+            <div style="margin-top: 15px; width: 100%; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4/3;">
+              <img
+                src="assets/img/cliente1.jpg"
+                alt="Brownie gourmet empilhado com caramelo - pedido de Fernanda R."
+                style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Card de Avaliação 2 -->
+          <div class="value-card reveal reveal-delay-1">
+            <div class="flex-center gap-sm" style="color: #F8B400; margin-bottom: 8px;">
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+            </div>
+            <p class="value-text" style="font-style: italic; margin-bottom: 12px; color: var(--marrom);">
+              "O bolo do meu casamento foi perfeito! Lindo, delicado e saboroso. Todos os convidados se apaixonaram.
+              Obrigada, Mimos da Mima!"
+            </p>
+            <div style="font-weight: 600; font-size: var(--text-sm); font-family: var(--font-display);">— Camila &amp; Rafael</div>
+
+            <div style="margin-top: 15px; width: 100%; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4/3;">
+              <img
+                src="assets/img/cliente2.jpg"
+                alt="Bolo de casamento 3 andares branco com flores - pedido de Camila e Rafael"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <!-- Card de Avaliação 3 -->
+          <div class="value-card reveal reveal-delay-2">
+            <div class="flex-center gap-sm" style="color: #F8B400; margin-bottom: 8px;">
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+              <i data-lucide="star" style="fill: currentColor; stroke: currentColor; width: 16px; height: 16px;"></i>
+            </div>
+            <p class="value-text" style="font-style: italic; margin-bottom: 12px; color: var(--marrom);">
+              "Encomendei a mesa completa pro aniversario do Sergio. Os bolos personalizados ficaram lindos e
+              combinaram perfeitamente com o tema. Nota 10!"
+            </p>
+            <div style="font-weight: 600; font-size: var(--text-sm); font-family: var(--font-display);">— Familia Oliveira</div>
+
+            <div style="margin-top: 15px; width: 100%; border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 4/3;">
+              <img
+                src="assets/img/cliente3.jpg"
+                alt="Mesa de festa tematica com bolos personalizados - pedido da Familia Oliveira"
+                style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════
+       RODAPÉ
+  ═════════════════════════════════════ -->
+  <footer class="footer" id="rodape" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div>
+          <div class="footer-logo">
+            <div class="footer-logo-icon" aria-hidden="true">🎂</div>
+            Mimos da Mima
+          </div>
+          <p class="footer-desc">
+            Confeitaria artesanal com amor em cada detalhe. Fazemos do seu momento especial um sabor inesquecível.
+          </p>
+          <div class="footer-social" aria-label="Redes sociais">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <i data-lucide="instagram"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <i data-lucide="facebook"></i>
+            </a>
+            <a href="https://wa.me/5538991260787" target="_blank" rel="noopener noreferrer" class="social-link"
+              aria-label="WhatsApp">
+              <i data-lucide="message-circle"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">
+              <i data-lucide="music"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Menu -->
+        <div>
+          <h3 class="footer-col-title">Menu</h3>
+          <nav class="footer-links" aria-label="Links do rodapé">
+            <a href="#destaques" class="footer-link">Destaques</a>
+            <a href="#catalogo" class="footer-link">Catálogo</a>
+            <a href="#historia" class="footer-link">Nossa História</a>
+            <a href="#contato" class="footer-link">Contato</a>
+          </nav>
+        </div>
+
+        <!-- Produtos -->
+        <div>
+          <h3 class="footer-col-title">Produtos</h3>
+          <nav class="footer-links" aria-label="Categorias de produtos">
+            <a href="#catalogo" class="footer-link">Bolos Artesanais</a>
+            <a href="#catalogo" class="footer-link">Doces &amp; Trufas</a>
+            <a href="#catalogo" class="footer-link">Macarons</a>
+            <a href="#catalogo" class="footer-link">Kits Presentes</a>
+            <a href="#catalogo" class="footer-link">Bebidas</a>
+          </nav>
+        </div>
+
+        <!-- Endereço -->
+        <div>
+          <h3 class="footer-col-title">Onde Estamos</h3>
+          <address class="footer-address" style="font-style:normal;">
+            <div class="footer-address-row">
+              <i data-lucide="map-pin"></i>
+              <span>Rua das Flores, 123<br>Bairro Jardim — MG</span>
+            </div>
+            <div class="footer-address-row">
+              <i data-lucide="phone"></i>
+              <span>(38) 99126-0787</span>
+            </div>
+            <div class="footer-address-row">
+              <i data-lucide="clock"></i>
+              <span>Seg–Sex: 9h às 18h<br>Sáb: 9h às 14h</span>
+            </div>
+          </address>
+
+          <div class="footer-policy-note">
+            <h3>Política de Encomendas</h3>
+            <p>Pedidos com mínimo 48h de antecedência. Pagamento via PIX, cartão ou dinheiro. Entregamos em toda a
+              cidade.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-bottom">
+        <span>© 2024 Mimos da Mima. Feito com 🍰 e muito amor.</span>
+        <div class="footer-policy">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════
+       CARRINHO — FAB + DRAWER
+  ═════════════════════════════════════ -->
+
+  <!-- Botão flutuante (FAB) -->
+  <button class="cart-fab" id="cart-fab" aria-label="Abrir carrinho de compras">
+    <i data-lucide="shopping-bag" style="width:26px;height:26px;stroke:var(--creme);"></i>
+    <span class="cart-fab-badge hidden" id="cart-fab-badge" aria-live="polite">0</span>
+  </button>
+
+  <!-- Drawer do Carrinho -->
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
+
+    <div class="drawer-header">
+      <h2 class="drawer-title" style="display:flex;align-items:center;gap:10px;">
+        <i data-lucide="shopping-bag" style="width:22px;height:22px;"></i>
+        Meu Carrinho
+      </h2>
+      <button class="drawer-close" id="cart-close" aria-label="Fechar carrinho">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Estado: Vazio -->
+    <div class="cart-empty" id="cart-empty">
+      <div class="cart-empty-icon">
+        <i data-lucide="shopping-cart" style="width:52px;height:52px;stroke:rgba(102,49,31,0.3);"></i>
+      </div>
+      <h3 class="cart-empty-title">Seu carrinho está vazio</h3>
+      <p class="cart-empty-text">Explore nosso catálogo e adicione seus doces favoritos!</p>
+      <button class="btn btn-primary btn-sm"
+        onclick="document.getElementById('cart-close').click(); setTimeout(()=>document.getElementById('catalogo').scrollIntoView({behavior:'smooth'}),300)">
+        Ver Catálogo
+      </button>
+    </div>
+
+    <!-- Lista de itens -->
+    <div class="drawer-items" id="cart-items-list" style="display:none;" aria-label="Itens no carrinho">
+      <!-- Renderizado via cart.js -->
+    </div>
+
+    <!-- Footer do drawer -->
+    <div class="drawer-footer" id="cart-footer" style="display:none;" aria-label="Resumo do pedido">
+      <div class="drawer-subtotal"
+        style="border-bottom: 1px dashed rgba(102,49,31,0.1); padding-bottom: 12px; margin-bottom: 12px;">
+        <span id="cart-subtotal-value">0 itens</span>
+        <span id="cart-delivery-value" style="display:flex;align-items:center;gap:4px; font-weight: 600;">
+          Frete: R$ 0,00
+        </span>
+      </div>
+
+      <!-- Formulário de Cliente antes do resumo -->
+      <div class="cart-form" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px;">
+        <input type="text" id="customer-name" placeholder="Seu nome ou apelido"
+          style="width: 100%; padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid rgba(102,49,31,0.15); background: var(--branco-puro); font-family: var(--font-body); outline: none;">
+        <select id="delivery-method"
+          style="width: 100%; padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid rgba(102,49,31,0.15); background: var(--branco-puro); font-family: var(--font-body); outline: none; cursor: pointer;">
+          <option value="retirar">Retirar na Loja (R$ 0,00)</option>
+          <option value="entregar">Entrega Local (R$ 5,00)</option>
+        </select>
+        <textarea id="customer-address" placeholder="Seu endereço completo com referência"
+          style="display: none; resize: none; width: 100%; padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid rgba(102,49,31,0.15); background: var(--branco-puro); font-family: var(--font-body); outline: none; height: 75px;"></textarea>
+      </div>
+
+      <div class="drawer-total">
+        <span class="drawer-total-label">Subtotal Geral</span>
+        <span class="drawer-total-value" id="cart-total-value">R$ 0,00</span>
+      </div>
+      <button class="drawer-checkout-btn" id="checkout-btn" aria-label="Finalizar pedido via WhatsApp">
+        <i data-lucide="message-circle" class="whatsapp-icon" style="width:22px;height:22px;stroke:white;"></i>
+        Finalizar pelo WhatsApp
+      </button>
+      <p class="drawer-note">
+        Você será redirecionado ao WhatsApp para confirmar o pedido e combinar a entrega.
+      </p>
+    </div>
+
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- JavaScript -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Script para alternar status da loja INTELIGENTE -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const statusBtn = document.getElementById('store-status');
+      if (!statusBtn) return;
+
+      function checkStoreStatus() {
+        const now = new Date();
+        const day = now.getDay(); // 0(Dom) a 6(Sab)
+        const hour = now.getHours();
+
+        let isOpen = false;
+
+        // Regra atual: Seg a Sex (1 a 5) das 9h às 18h
+        // Sábado (6) das 9h às 14h
+        if (day >= 1 && day <= 5) {
+          if (hour >= 9 && hour < 18) isOpen = true;
+        } else if (day === 6) {
+          if (hour >= 9 && hour < 14) isOpen = true;
+        }
+
+        // Testa estado falso
+        const testStatus = false; // mude para true/false se quiser forçar via código
+        // Se quiser forçar: isOpen = testStatus;
+
+        if (isOpen) {
+          statusBtn.classList.remove('closed');
+          statusBtn.classList.add('open');
+          statusBtn.querySelector('.status-text').textContent = 'Aberto';
+        } else {
+          statusBtn.classList.remove('open');
+          statusBtn.classList.add('closed');
+          statusBtn.querySelector('.status-text').textContent = 'Fechado';
+        }
+      }
+
+      // Executa imediatamente e checa a cada minuto
+      checkStoreStatus();
+      setInterval(checkStoreStatus, 60000);
+
+      // Removendo click manual porque agora é automático!
+      statusBtn.style.cursor = 'default';
+      statusBtn.setAttribute('title', 'Horário de funcionamento automatizado');
+    });
+  </script>
+
+</body>
+
+</html>
+
+
